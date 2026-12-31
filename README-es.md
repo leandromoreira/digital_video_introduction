@@ -756,7 +756,7 @@ HEVC tiene más opciones de **particiones** (y **sub-particiones**) que AVC, má
 
 ![general architecture](/i/general_architecture.png "general architecture")
 
-[TODO]
+Un video en directo o subido llega primero a un servicio de ingesta. El codificador lo convierte en una o varias versiones comprimidas y las guarda en el servidor de origen. Una CDN copia y almacena esos archivos en caché cerca de los espectadores, por lo que el reproductor suele solicitar el video a la CDN en lugar de hacerlo directamente al codificador. En una transmisión en directo, la misma ruta sigue publicando nuevos segmentos a medida que se producen.
 
 ## Descarga progresiva y streaming adaptativo
 
@@ -764,7 +764,9 @@ HEVC tiene más opciones de **particiones** (y **sub-particiones**) que AVC, má
 
 ![adaptive streaming](/i/adaptive_streaming.png "adaptive streaming")
 
-[TODO]
+Con la descarga progresiva, el reproductor solicita rangos de bytes de un único archivo de video. La reproducción puede comenzar antes de que llegue el archivo completo, pero ese archivo solo tiene una tasa de bits codificada. Si la conexión no puede mantener el ritmo, el reproductor se detiene mientras se llena el búfer.
+
+La transmisión adaptativa divide el video en segmentos cortos y lo codifica con varias tasas de bits y resoluciones. Un manifiesto enumera las versiones disponibles y sus segmentos. El reproductor elige una versión para cada solicitud según la conexión y el estado del búfer, y cambia en el límite de un segmento cuando cambian las condiciones.
 
 ## Protección de contenido
 

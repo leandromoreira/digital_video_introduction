@@ -730,7 +730,7 @@ HEVC ha **partizioni** (e **sottopartizioni**) più grandi e più numerose rispe
 
 ![Architettura generale](/i/general_architecture.png "Architettura generale")
 
-[TODO]
+Un video in diretta o caricato raggiunge prima un servizio di ingestione. L'encoder lo converte in una o più versioni compresse e le salva sul server di origine. Una CDN copia e memorizza questi file nella cache vicino agli spettatori, quindi il player richiede di solito il video alla CDN invece di collegarsi direttamente all'encoder. Per una diretta, lo stesso percorso continua a pubblicare nuovi segmenti man mano che vengono prodotti.
 
 ## Download progressivo vs streaming adattivo
 
@@ -738,7 +738,9 @@ HEVC ha **partizioni** (e **sottopartizioni**) più grandi e più numerose rispe
 
 ![Streaming adattivo](/i/adaptive_streaming.png "Streaming adattivo")
 
-[TODO]
+Con il download progressivo, il player richiede intervalli di byte da un unico file video. La riproduzione può iniziare prima che arrivi l'intero file, ma quel file ha un solo bitrate. Se la connessione non riesce a tenere il passo, il player si ferma mentre il buffer si riempie.
+
+Lo streaming adattivo divide il video in segmenti brevi e lo codifica con diversi bitrate e risoluzioni. Un manifest elenca le versioni disponibili e i relativi segmenti. Il player sceglie una versione per ogni richiesta in base alla connessione e allo stato del buffer, quindi può cambiarla al confine tra due segmenti quando cambiano le condizioni.
 
 ## Protezione dei contenuti
 

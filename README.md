@@ -759,7 +759,7 @@ HEVC has bigger and more **partitions** (and **sub-partitions**) options than AV
 
 ![general architecture](/i/general_architecture.png "general architecture")
 
-[TODO]
+A live or uploaded video first reaches an ingest service. The encoder turns it into one or more compressed versions and writes them to the origin server. A CDN copies and caches those files closer to viewers, so the player usually requests video from the CDN instead of the encoder. For a live stream, the same path keeps publishing new segments as they are produced.
 
 ## Progressive download and adaptive streaming
 
@@ -767,7 +767,9 @@ HEVC has bigger and more **partitions** (and **sub-partitions**) options than AV
 
 ![adaptive streaming](/i/adaptive_streaming.png "adaptive streaming")
 
-[TODO]
+With progressive download, the player requests byte ranges from one video file. Playback can start before the whole file arrives, but that file has one encoded bit rate. If the connection cannot keep up, the player pauses while its buffer fills.
+
+Adaptive streaming splits the video into short segments and encodes it at several bit rates and resolutions. A manifest lists the available versions and their segments. The player chooses a version for each request based on the current connection and buffer, then switches at a segment boundary when conditions change.
 
 ## Content protection
 

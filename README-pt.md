@@ -764,7 +764,7 @@ HEVC tem opções de **partições** (e **sub-partições**) maiores e mais nume
 
 ![general architecture](/i/general_architecture.png "general architecture")
 
-[TODO]
+Um vídeo ao vivo ou enviado primeiro chega a um serviço de ingestão. O codificador o transforma em uma ou mais versões compactadas e as grava no servidor de origem. Uma CDN copia e armazena esses arquivos em cache perto dos espectadores, então o player normalmente solicita o vídeo à CDN em vez de se conectar diretamente ao codificador. Em uma transmissão ao vivo, o mesmo caminho continua publicando novos segmentos conforme eles são produzidos.
 
 ## Download progressivo e transmissão adaptativa
 
@@ -772,7 +772,9 @@ HEVC tem opções de **partições** (e **sub-partições**) maiores e mais nume
 
 ![adaptive streaming](/i/adaptive_streaming.png "adaptive streaming")
 
-[TODO]
+Com o download progressivo, o player solicita intervalos de bytes de um único arquivo de vídeo. A reprodução pode começar antes da chegada do arquivo inteiro, mas esse arquivo tem apenas uma taxa de bits codificada. Se a conexão não conseguir acompanhar, o player pausa enquanto o buffer é preenchido.
+
+A transmissão adaptativa divide o vídeo em segmentos curtos e o codifica em várias taxas de bits e resoluções. Um manifesto lista as versões disponíveis e seus segmentos. O player escolhe uma versão para cada solicitação com base na conexão e no estado do buffer, e pode trocar no limite de um segmento quando as condições mudam.
 
 ## Proteção de conteúdo
 
