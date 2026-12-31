@@ -764,17 +764,17 @@ HEVC tem opções de **partições** (e **sub-partições**) maiores e mais nume
 
 ![general architecture](/i/general_architecture.png "general architecture")
 
-Um vídeo ao vivo ou enviado primeiro chega a um serviço de ingestão. O codificador o transforma em uma ou mais versões compactadas e as grava no servidor de origem. Uma CDN copia e armazena esses arquivos em cache perto dos espectadores, então o player normalmente solicita o vídeo à CDN em vez de se conectar diretamente ao codificador. Em uma transmissão ao vivo, o mesmo caminho continua publicando novos segmentos conforme eles são produzidos.
+No esquema, um serviço de ingestão recebe o vídeo de origem e o envia ao codificador. O vídeo codificado é empacotado para distribuição e publicado no servidor de origem. O player solicita o vídeo a uma rede de distribuição de conteúdo (CDN). A CDN entrega os arquivos que tem em cache e os busca no servidor de origem quando necessário.
 
 ## Download progressivo e transmissão adaptativa
 
-![progressive download](/i/progressive_download.png "progressive download")
+![progressive download](/i/progressive_download.svg "progressive download")
+
+Com o download progressivo, o player pode começar a reprodução assim que recebe dados suficientes de um único arquivo de vídeo. Ele pode pedir partes desse arquivo com o cabeçalho HTTP `Range`. Quando o servidor entrega os bytes solicitados, responde com `206 Partial Content`, como mostra o diagrama. Se o buffer esvaziar, a reprodução pode parar.
 
 ![adaptive streaming](/i/adaptive_streaming.png "adaptive streaming")
 
-Com o download progressivo, o player solicita intervalos de bytes de um único arquivo de vídeo. A reprodução pode começar antes da chegada do arquivo inteiro, mas esse arquivo tem apenas uma taxa de bits codificada. Se a conexão não conseguir acompanhar, o player pausa enquanto o buffer é preenchido.
-
-A transmissão adaptativa divide o vídeo em segmentos curtos e o codifica em várias taxas de bits e resoluções. Um manifesto lista as versões disponíveis e seus segmentos. O player escolhe uma versão para cada solicitação com base na conexão e no estado do buffer, e pode trocar no limite de um segmento quando as condições mudam.
+A transmissão adaptativa oferece várias versões do mesmo vídeo com taxas de bits diferentes, muitas vezes em resoluções diferentes. Um manifesto informa ao player quais versões estão disponíveis e como encontrar os segmentos de cada uma. Se a velocidade de download cair ou o buffer estiver quase vazio, o player pode pedir o próximo segmento com uma taxa de bits menor.
 
 ## Proteção de conteúdo
 
@@ -885,7 +885,7 @@ Especificações de fluxo de bits:
 * https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf
 * http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf
 * http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243
-* http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html
+* https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types
 * https://forum.doom9.org/showthread.php?t=167081
 * https://forum.doom9.org/showthread.php?t=168947
 

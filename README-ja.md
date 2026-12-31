@@ -752,17 +752,17 @@ HEVCはAVCに比べて、より大きく、より多くの**パーティショ�
 
 ![general architecture](/i/general_architecture.png "一般的なアーキテクチャ")
 
-ライブ映像またはアップロードされた映像は、最初に取り込みサービスへ送られます。エンコーダーは映像を1つ以上の圧縮版に変換し、オリジンサーバーへ保存します。CDNはそれらのファイルを視聴者に近い場所へコピーしてキャッシュするため、プレーヤーは通常、エンコーダーではなくCDNから映像を取得します。ライブ配信では、新しいセグメントが生成されるたびに同じ経路で公開されます。
+図の構成では、取り込みサービスが元の映像を受け取り、エンコーダーに送ります。エンコードされた映像は配信用にパッケージ化され、オリジンサーバーに公開されます。プレーヤーはコンテンツ配信ネットワーク（CDN）に映像を要求します。CDNはキャッシュにあるファイルを配信し、必要に応じてオリジンサーバーから取得します。
 
 ## プログレッシブダウンロードとアダプティブストリーミング
 
-![progressive download](/i/progressive_download.png "プログレッシブダウンロード")
+![progressive download](/i/progressive_download.svg "プログレッシブダウンロード")
+
+プログレッシブダウンロードでは、1つの動画ファイルから十分なデータを受信すれば、再生を始められます。プレーヤーはHTTPの `Range` ヘッダーでファイルの一部を要求できます。図のように、サーバーが要求されたバイトを返すときは `206 Partial Content` で応答します。バッファが空になると、再生が止まることがあります。
 
 ![adaptive streaming](/i/adaptive_streaming.png "アダプティブストリーミング")
 
-プログレッシブダウンロードでは、プレーヤーが1つの動画ファイルからバイト範囲を順に要求します。ファイル全体のダウンロードが終わる前に再生を始められますが、そのファイルのビットレートは1つだけです。回線速度が再生に追いつかない場合、バッファがたまるまで再生が停止します。
-
-アダプティブストリーミングでは、映像を短いセグメントに分割し、複数のビットレートと解像度でエンコードします。マニフェストには、利用できる各バージョンとセグメントが記載されます。プレーヤーは現在の回線とバッファの状態に応じて要求ごとにバージョンを選び、状況が変わるとセグメントの境界で切り替えます。
+アダプティブストリーミングでは、同じ映像を異なるビットレートでエンコードした複数のバージョンを用意します。解像度も異なる場合があります。マニフェストから、プレーヤーは利用できるバージョンと各セグメントの取得方法を確認できます。ダウンロード速度が落ちたり、バッファの残りが少なくなったりすると、次のセグメントを低いビットレートで取得できます。
 
 ## コンテンツ保護
 
@@ -863,7 +863,7 @@ DRMの抽象的で一般的な形式を、とても単純な方法で説明し�
 * https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf
 * http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf
 * http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243
-* http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html
+* https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types
 * https://forum.doom9.org/showthread.php?t=167081
 * https://forum.doom9.org/showthread.php?t=168947
 

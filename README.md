@@ -759,17 +759,17 @@ HEVC has bigger and more **partitions** (and **sub-partitions**) options than AV
 
 ![general architecture](/i/general_architecture.png "general architecture")
 
-A live or uploaded video first reaches an ingest service. The encoder turns it into one or more compressed versions and writes them to the origin server. A CDN copies and caches those files closer to viewers, so the player usually requests video from the CDN instead of the encoder. For a live stream, the same path keeps publishing new segments as they are produced.
+In this setup, an ingest service receives the source video and sends it to an encoder. The encoded video is packaged for delivery and published to the origin server. The player requests the video from a content delivery network (CDN). The CDN serves cached files when it has them and fetches them from the origin as needed.
 
 ## Progressive download and adaptive streaming
 
-![progressive download](/i/progressive_download.png "progressive download")
+![progressive download](/i/progressive_download.svg "progressive download")
+
+With progressive download, the player can start playback once it has enough data from a single video file. It can request parts of that file using the HTTP `Range` header. A server that sends the requested bytes replies with `206 Partial Content`, as shown above. Playback can stall if the buffer runs out.
 
 ![adaptive streaming](/i/adaptive_streaming.png "adaptive streaming")
 
-With progressive download, the player requests byte ranges from one video file. Playback can start before the whole file arrives, but that file has one encoded bit rate. If the connection cannot keep up, the player pauses while its buffer fills.
-
-Adaptive streaming splits the video into short segments and encodes it at several bit rates and resolutions. A manifest lists the available versions and their segments. The player chooses a version for each request based on the current connection and buffer, then switches at a segment boundary when conditions change.
+Adaptive streaming offers several encodings of the same video at different bit rates, often at different resolutions. A manifest tells the player which versions are available and how to find their segments. The player can request the next segment at a lower bit rate when download speed drops or its buffer starts to run low.
 
 ## Content protection
 
@@ -879,7 +879,7 @@ Bitstream Specifications:
 * https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf
 * http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf
 * http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243
-* http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html
+* https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types
 * https://forum.doom9.org/showthread.php?t=167081
 * https://forum.doom9.org/showthread.php?t=168947
 
