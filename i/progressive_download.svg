@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="812" height="320" viewBox="0 0 812 320" role="img" aria-labelledby="title description">
+  <title id="title">Progressive download with HTTP byte ranges</title>
+  <desc id="description">The player requests three ranges from the same MP4 file. The server returns 206 Partial Content for each range.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0 0L9 4L0 8Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="812" height="320" fill="#fff"/>
+  <g fill="#e2e8f0" stroke="#94a3b8">
+    <rect x="22" y="16" width="172" height="39" rx="8"/>
+    <rect x="618" y="16" width="172" height="39" rx="8"/>
+  </g>
+  <g stroke="#94a3b8" stroke-dasharray="5 5">
+    <path d="M108 55V302M704 55V302"/>
+  </g>
+  <g stroke="#334155" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M108 92H704"/>
+    <path d="M704 127H108"/>
+    <path d="M108 171H704"/>
+    <path d="M704 206H108"/>
+    <path d="M108 250H704"/>
+    <path d="M704 285H108"/>
+  </g>
+  <g fill="#0f172a" font-family="sans-serif" font-size="17" text-anchor="middle">
+    <text x="108" y="42">Player</text>
+    <text x="704" y="42">full_video.mp4</text>
+    <text x="406" y="85">Range: bytes=0-299</text>
+    <text x="406" y="120">206 Partial Content</text>
+    <text x="406" y="164">Range: bytes=300-499</text>
+    <text x="406" y="199">206 Partial Content</text>
+    <text x="406" y="243">Range: bytes=500-999</text>
+    <text x="406" y="278">206 Partial Content</text>
+  </g>
+</svg>

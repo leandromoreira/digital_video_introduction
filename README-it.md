@@ -730,15 +730,17 @@ HEVC ha **partizioni** (e **sottopartizioni**) più grandi e più numerose rispe
 
 ![Architettura generale](/i/general_architecture.png "Architettura generale")
 
-[TODO]
+Nello schema, un servizio di ingestione riceve il video sorgente e lo invia all'encoder. Il video codificato viene confezionato per la distribuzione e pubblicato sul server di origine. Il player richiede il video a una rete di distribuzione dei contenuti (CDN). La CDN serve i file dalla propria cache quando sono disponibili e li recupera dall'origine quando serve.
 
 ## Download progressivo vs streaming adattivo
 
-![Download progressivo](/i/progressive_download.png "Download progressivo")
+![Download progressivo](/i/progressive_download.svg "Download progressivo")
+
+Con il download progressivo, il player può iniziare la riproduzione appena riceve abbastanza dati da un unico file video. Può richiedere parti del file con l'intestazione HTTP `Range`. Quando il server invia i byte richiesti, risponde con `206 Partial Content`, come mostra lo schema. Se il buffer si svuota, la riproduzione può interrompersi.
 
 ![Streaming adattivo](/i/adaptive_streaming.png "Streaming adattivo")
 
-[TODO]
+Lo streaming adattivo offre più versioni dello stesso video a bitrate diversi, spesso anche a risoluzioni diverse. Un manifest indica al player quali versioni sono disponibili e come trovare i relativi segmenti. Se la velocità di download cala o il buffer sta per svuotarsi, il player può richiedere il segmento successivo a un bitrate inferiore.
 
 ## Protezione dei contenuti
 
@@ -836,7 +838,7 @@ Specifiche bitstream:
 * https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf
 * http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf
 * http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243
-* http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html
+* https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types
 * https://forum.doom9.org/showthread.php?t=167081
 * https://forum.doom9.org/showthread.php?t=168947
 

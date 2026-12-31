@@ -731,15 +731,17 @@ HEVC는 AVC에 비해 더 크고 더 많은 **파티션(그리고 서브 파티�
 
 ![general architecture](/i/general_architecture.png "general architecture")
 
-[TODO]
+그림에서 인제스트 서비스는 원본 영상을 받아 인코더로 보냅니다. 인코딩된 영상은 배포할 수 있는 형식으로 패키징되어 오리진 서버에 게시됩니다. 플레이어는 콘텐츠 전송 네트워크(CDN)에 영상을 요청합니다. CDN은 캐시에 있는 파일을 제공하고, 필요한 파일은 오리진 서버에서 가져옵니다.
 
 ## 점진적 다운로드와 적응형 스트리밍
 
-![progressive download](/i/progressive_download.png "progressive download")
+![progressive download](/i/progressive_download.svg "progressive download")
+
+점진적 다운로드에서는 하나의 비디오 파일에서 충분한 데이터를 받으면 재생을 시작할 수 있습니다. 플레이어는 HTTP `Range` 헤더로 파일의 일부를 요청할 수 있습니다. 그림처럼 서버가 요청받은 바이트를 보내면 `206 Partial Content`로 응답합니다. 버퍼가 비면 재생이 멈출 수 있습니다.
 
 ![adaptive streaming](/i/adaptive_streaming.png "adaptive streaming")
 
-[TODO]
+적응형 스트리밍은 같은 영상을 여러 비트레이트로 인코딩한 버전을 제공하며, 해상도도 달라질 수 있습니다. 매니페스트는 사용 가능한 버전과 각 세그먼트를 가져오는 방법을 알려 줍니다. 다운로드 속도가 떨어지거나 버퍼에 남은 영상이 줄어들면 플레이어는 더 낮은 비트레이트의 다음 세그먼트를 요청할 수 있습니다.
 
 ## 컨텐츠 보호
 
@@ -837,7 +839,7 @@ Bitstream Specifications:
 * https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf
 * http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf
 * http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243
-* http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html
+* https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types
 * https://forum.doom9.org/showthread.php?t=167081
 * https://forum.doom9.org/showthread.php?t=168947
 

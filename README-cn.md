@@ -740,15 +740,17 @@ HEVC 比 AVC 有更大和更多的**分区**（和**子分区**）选项，更�
 
 ![general_architecture](/i/general_architecture.png)
 
-[TODO]
+在图中的架构里，采集服务接收源视频并将其送入编码器。编码后的视频会被打包并发布到源站。播放器向内容分发网络（CDN）请求视频。CDN 有缓存时直接提供文件，需要时再从源站获取。
 
 ## 渐进式下载和自适应流
 
-![progressive_download](/i/progressive_download.png)
+![progressive_download](/i/progressive_download.svg)
+
+渐进式下载时，播放器从一个视频文件中收到足够的数据后就能开始播放。播放器可以通过 HTTP `Range` 请求头获取文件的一部分。如图所示，服务器返回所请求的字节时会用 `206 Partial Content` 响应。如果缓冲区耗尽，播放可能会卡顿。
 
 ![adaptive_streaming](/i/adaptive_streaming.png)
 
-[TODO]
+自适应流提供同一视频的多个编码版本，它们的比特率不同，分辨率也常常不同。清单告诉播放器有哪些版本以及如何找到各版本的分段。如果下载速度下降或缓冲区快要耗尽，播放器可以请求比特率更低的下一段。
 
 ## 内容保护
 
@@ -845,7 +847,7 @@ DRM 指的是数字版权管理，是一种**为数字媒体提供版权保护**
 * [https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf](https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf)
 * [http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf](http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf)
 * [http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243](http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243)
-* [http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html](http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html)
+* [https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types](https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types)
 
 软件:
 

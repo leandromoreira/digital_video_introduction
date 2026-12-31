@@ -752,15 +752,17 @@ HEVCはAVCに比べて、より大きく、より多くの**パーティショ�
 
 ![general architecture](/i/general_architecture.png "一般的なアーキテクチャ")
 
-[TODO]
+図の構成では、取り込みサービスが元の映像を受け取り、エンコーダーに送ります。エンコードされた映像は配信用にパッケージ化され、オリジンサーバーに公開されます。プレーヤーはコンテンツ配信ネットワーク（CDN）に映像を要求します。CDNはキャッシュにあるファイルを配信し、必要に応じてオリジンサーバーから取得します。
 
 ## プログレッシブダウンロードとアダプティブストリーミング
 
-![progressive download](/i/progressive_download.png "プログレッシブダウンロード")
+![progressive download](/i/progressive_download.svg "プログレッシブダウンロード")
+
+プログレッシブダウンロードでは、1つの動画ファイルから十分なデータを受信すれば、再生を始められます。プレーヤーはHTTPの `Range` ヘッダーでファイルの一部を要求できます。図のように、サーバーが要求されたバイトを返すときは `206 Partial Content` で応答します。バッファが空になると、再生が止まることがあります。
 
 ![adaptive streaming](/i/adaptive_streaming.png "アダプティブストリーミング")
 
-[TODO]
+アダプティブストリーミングでは、同じ映像を異なるビットレートでエンコードした複数のバージョンを用意します。解像度も異なる場合があります。マニフェストから、プレーヤーは利用できるバージョンと各セグメントの取得方法を確認できます。ダウンロード速度が落ちたり、バッファの残りが少なくなったりすると、次のセグメントを低いビットレートで取得できます。
 
 ## コンテンツ保護
 
@@ -861,7 +863,7 @@ DRMの抽象的で一般的な形式を、とても単純な方法で説明し�
 * https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf
 * http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf
 * http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243
-* http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html
+* https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types
 * https://forum.doom9.org/showthread.php?t=167081
 * https://forum.doom9.org/showthread.php?t=168947
 

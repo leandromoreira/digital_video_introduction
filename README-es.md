@@ -756,15 +756,17 @@ HEVC tiene más opciones de **particiones** (y **sub-particiones**) que AVC, má
 
 ![general architecture](/i/general_architecture.png "general architecture")
 
-[TODO]
+En este esquema, un servicio de ingesta recibe el video de origen y lo envía al codificador. El video codificado se empaqueta para su distribución y se publica en el servidor de origen. El reproductor pide el video a una red de distribución de contenidos (CDN). La CDN sirve los archivos desde su caché cuando los tiene y los obtiene del servidor de origen cuando hace falta.
 
 ## Descarga progresiva y streaming adaptativo
 
-![progressive download](/i/progressive_download.png "progressive download")
+![progressive download](/i/progressive_download.svg "progressive download")
+
+Con la descarga progresiva, el reproductor puede empezar a reproducir el video en cuanto recibe suficientes datos de un solo archivo. Puede pedir partes del archivo con la cabecera HTTP `Range`. Cuando el servidor entrega los bytes solicitados, responde con `206 Partial Content`, como muestra el diagrama. Si se agota el búfer, la reproducción puede interrumpirse.
 
 ![adaptive streaming](/i/adaptive_streaming.png "adaptive streaming")
 
-[TODO]
+El streaming adaptativo ofrece varias versiones del mismo video a distintas tasas de bits, a menudo con distintas resoluciones. Un manifiesto indica qué versiones hay y cómo encontrar sus segmentos. Si baja la velocidad de descarga o queda poco video en el búfer, el reproductor puede pedir el siguiente segmento con una tasa de bits menor.
 
 ## Protección de contenido
 
@@ -873,7 +875,7 @@ Especificaciones de *Bitstream*:
 * https://storage.googleapis.com/downloads.webmproject.org/docs/vp9/vp9-bitstream-specification-v0.6-20160331-draft.pdf
 * http://iphome.hhi.de/wiegand/assets/pdfs/2012_12_IEEE-HEVC-Overview.pdf
 * http://phenix.int-evry.fr/jct/doc_end_user/current_document.php?id=7243
-* http://gentlelogic.blogspot.com.br/2011/11/exploring-h264-part-2-h264-bitstream.html
+* https://learn.microsoft.com/en-us/windows/win32/directshow/h-264-video-types
 * https://forum.doom9.org/showthread.php?t=167081
 * https://forum.doom9.org/showthread.php?t=168947
 
