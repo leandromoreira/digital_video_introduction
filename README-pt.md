@@ -342,9 +342,13 @@ Vamos tentar **usar menos bits** para codificar a sequência de frames 0 e 1.
 
 ![original frames](/i/original_frames.png "original frames")
 
+*Figura 1. Quadros originais*
+
 Uma coisa que podemos fazer é subtração, simplesmente **subtraindo o frame 1 do frame 0**, obtemos apenas o que precisamos para **codificar o residual**.
 
 ![delta frames](/i/difference_frames.png "delta frames")
+
+*Figura 2. Diferença entre os quadros originais*
 
 Mas e se eu te disser que há um **método melhor** que usa ainda menos bits?! Primeiro, vamos tratar o `frame 0` como uma coleção de partições bem definidas e, em seguida, tentaremos combinar os blocos do frame 0 no `frame 1`. Podemos pensar nisso como **estimativa de movimento**.
 
@@ -354,6 +358,8 @@ Mas e se eu te disser que há um **método melhor** que usa ainda menos bits?! P
 
 ![delta frames](/i/original_frames_motion_estimation.png "delta frames")
 
+*Figura 3. Correspondência da bola entre os quadros*
+
 Nós poderíamos estimar que a bola se moveu de `x=0, y=25` para `x=7, y=26`, os valores **x** e **y** são os **vetores de movimento**. Um **passo adicional** que podemos fazer para economizar bits é **codificar apenas a diferença** do vetor de movimento entre a última posição do bloco e a prevista, então o vetor de movimento final seria `x=7 (7-0), y=1 (26-25)`.
 
 > Em uma situação do mundo real, essa **bola seria dividida em n partições** mas o processo é o mesmo.
@@ -362,9 +368,13 @@ Os objetos na cena se **movem de forma 3D**, a bola pode ficar menor quando se m
 
 ![motion estimation](/i/motion_estimation.png "motion estimation")
 
+*Figura 4. Sobreposição do quadro previsto com o quadro real*
+
 Mas podemos ver que quando aplicamos a **estimativa de movimento**, os **dados para codificar são menores** do que quando usamos apenas as técnicas de quadro delta.
 
 ![motion estimation vs delta ](/i/comparison_delta_vs_motion_estimation.png "motion estimation delta")
+
+*Figura 5. Resíduos com e sem compensação de movimento*
 
 > ### Como seria a compensação de movimento real
 

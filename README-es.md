@@ -340,9 +340,13 @@ Intentaremos **utilizar menos bits** para codificar la secuencia de los fotogram
 
 ![original frames](/i/original_frames.png "original frames")
 
+*Figura 1. Fotogramas originales*
+
 Una cosa que podemos hacer es una resta, simplemente **restamos el fotograma 1 del fotograma 0** y obtenemos lo que necesitamos para **codificar el residual**.
 
 ![delta frames](/i/difference_frames.png "delta frames")
+
+*Figura 2. Diferencia entre los fotogramas originales*
 
 Pero, ¿qué pasa si te digo que hay un **método mejor** que utiliza incluso menos bits? Primero, tratemos el `fotograma 0` como una colección de particiones bien definidas y luego intentaremos emparejar los bloques del `fotograma 0` en el `fotograma 1`. Podemos pensar en ello como una **estimación de movimiento**.
 
@@ -350,6 +354,8 @@ Pero, ¿qué pasa si te digo que hay un **método mejor** que utiliza incluso me
 > "La **compensación de movimiento por bloques** divide el fotograma actual en bloques no superpuestos, y el vector de compensación de movimiento **indica de dónde provienen esos bloques** (una idea errónea común es que el fotograma anterior se divide en bloques no superpuestos y los vectores de compensación de movimiento indican hacia dónde se mueven esos bloques). Los bloques de origen suelen superponerse en el fotograma fuente. Algunos algoritmos de compresión de vídeo ensamblan el fotograma actual a partir de piezas de varios fotogramas previamente transmitidos."
 
 ![delta frames](/i/original_frames_motion_estimation.png "delta frames")
+
+*Figura 3. Correspondencia de la pelota entre fotogramas*
 
 Podríamos estimar que la pelota se movió de `x=0, y=25` a `x=7, y=26`, los valores de **x** e **y** son los **vectores de movimiento**. Un **paso adicional** que podemos dar para ahorrar bits es **codificar solo la diferencia del vector de movimiento** entre la última posición del bloque y la predicción, por lo que el vector de movimiento final sería `x=7 (7-0), y=1 (26-25)`.
 
@@ -359,9 +365,13 @@ Los objetos en el fotograma se **mueven de manera tridimensional**, la pelota pu
 
 ![motion estimation](/i/motion_estimation.png "motion estimation")
 
+*Figura 4. Superposición del fotograma predicho y el real*
+
 Pero podemos ver que cuando aplicamos la **estimación de movimiento**, los **datos a codificar son más pequeños** que cuando simplemente usamos técnicas de fotograma delta.
 
 ![motion estimation vs delta ](/i/comparison_delta_vs_motion_estimation.png "motion estimation delta")
+
+*Figura 5. Residuos con y sin compensación de movimiento*
 
 > ### Cómo se vería la compensación de movimiento real
 > Esta técnica se aplica a todos los bloques, muy a menudo una pelota se dividiría en más de un bloque.

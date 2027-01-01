@@ -318,9 +318,13 @@ L'obiettivo è **utilizzare meno bit** per codificare la sequenza di fotogrammi 
 
 ![Fotogrammi originali](/i/original_frames.png "Fotogrammi originali")
 
+*Figura 1. Fotogrammi originali*
+
 Una cosa che potremmo fare è **sottrarre il fotogramma 1 dal fotogramma 0**, in modo da ottenere soltanto il **residuo da codificare**.
 
 ![Differenza tra fotogrammi](/i/difference_frames.png "Differenza tra fotogrammi")
+
+*Figura 2. Differenza tra i fotogrammi originali*
 
 E se ti dicessi che esiste un **metodo migliore**, che consente di utilizzare ancora meno informazione? Consideriamo il `fotogramma 0` come un insieme di partizioni (riquadri) ben definite, e proviamo a creare un'associazione tra i blocchi del `fotogramma 0` e il `fotogramma 1`. Possiamo pensare a questo meccanismo come una **stima del moto**.
 
@@ -328,6 +332,8 @@ E se ti dicessi che esiste un **metodo migliore**, che consente di utilizzare an
 > "La **compensazione del moto dei blocchi** divide il fotogramma corrente in blocchi non sovrapposti, e il vettore di compensazione del moto **indica da dove si sono spostati quei blocchi** (una convinzione comune ma errata è che il fotogramma precedente viene diviso in blocchi non sovrapposti, e i vettori di compensazione del moto indicano dove i blocchi si sposteranno). I blocchi sorgente tipicamente si sovrappongono nel fotogramma sorgente. Alcuni algoritmi di compressione video costruiscono il fotogramma corrente utilizzando pezzi di diversi fotogrammi creati precedentemente."
 
 ![Differenza tra fotogrammi](/i/original_frames_motion_estimation.png "Differenza tra fotogrammi")
+
+*Figura 3. Corrispondenza della palla tra i due fotogrammi*
 
 Possiamo stimare che la palla si è spostata dalla posizione `x=0, y=25` alla posizione `x=7, y=26`. I valori di **x** e **y** determinano i **vettori del moto**. Un passo aggiuntivo che possiamo fare per risparmiare spazio è **codificare soltanto il vettore di spostamento ottenuto dalla differenza** tra l'ultima posizione del blocco e quella predetta. Nell'esempio sopra il vettore del moto sarebbe quindi `x=7 (7-0), y=1 (26-25)`.
 
@@ -337,9 +343,13 @@ Gli oggetti nel fotogramma **si muovono in 3 dimensioni**, cioè ad esempio la p
 
 ![Stima del moto](/i/motion_estimation.png "Stima del moto")
 
+*Figura 4. Sovrapposizione del fotogramma previsto e di quello reale*
+
 Il vantaggio di applicare la tecnica della **stima del moto** è che **i dati da codificare sono di meno** in confronto a una semplice differenza tra fotogrammi.
 
 ![Differenza tra fotogrammi vs stima del moto](/i/comparison_delta_vs_motion_estimation.png "Differenza tra fotogrammi vs stima del moto")
+
+*Figura 5. Residui con e senza compensazione del moto*
 
 > ### Come funziona realmente la compensazione del moto
 > La tecnica appena vista viene applicata a tutti i blocchi, ma probabilmente la palla dell'esempio verrebbe partizionata in più di un blocco.
