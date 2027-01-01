@@ -341,9 +341,13 @@ We will try to **spend fewer bits** to encode the sequence of frames 0 and 1.
 
 ![original frames](/i/original_frames.png "original frames")
 
+*Figure 1. Original frames*
+
 One thing we can do it's a subtraction, we simply **subtract frame 1 from frame 0** and we get just what we need to **encode the residual**.
 
 ![delta frames](/i/difference_frames.png "delta frames")
+
+*Figure 2. Difference between the original frames*
 
 But what if I tell you that there is a **better method** which uses even fewer bits?! First, let's treat the `frame 0` as a collection of well-defined partitions and then we'll try to match the blocks from `frame 0` on `frame 1`. We can think of it as **motion estimation**.
 
@@ -351,6 +355,8 @@ But what if I tell you that there is a **better method** which uses even fewer b
 > "**Block motion compensation** divides up the current frame into non-overlapping blocks, and the motion compensation vector **tells where those blocks come from** (a common misconception is that the previous frame is divided up into non-overlapping blocks, and the motion compensation vectors tell where those blocks move to). The source blocks typically overlap in the source frame. Some video compression algorithms assemble the current frame out of pieces of several different previously-transmitted frames."
 
 ![delta frames](/i/original_frames_motion_estimation.png "delta frames")
+
+*Figure 3. Matching the ball across frames*
 
 We could estimate that the ball moved from `x=0, y=25` to `x=7, y=26`, the **x** and **y** values are the **motion vectors**. One **further step** we can do to save bits is to **encode only the motion vector difference** between the last block position and the predicted, so the final motion vector would be `x=7 (7-0), y=1 (26-25)`
 
@@ -360,9 +366,13 @@ The objects on the frame **move in a 3D way**, the ball can become smaller when 
 
 ![motion estimation](/i/motion_estimation.png "motion estimation")
 
+*Figure 4. Predicted and actual frames overlaid*
+
 But we can see that when we apply **motion estimation** the **data to encode is smaller** than using simply delta frame techniques.
 
 ![motion estimation vs delta ](/i/comparison_delta_vs_motion_estimation.png "motion estimation delta")
+
+*Figure 5. Residuals with and without motion compensation*
 
 > ### How real motion compensation would look
 > This technique is applied to all blocks, very often a ball would be partitioned in more than one block.
